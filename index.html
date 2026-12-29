@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Build for Nubra Valley (concept by Ayan Kashyap, not an official Nubra page)</title>
+<meta name="description" content="Concept microsite by Ayan Kashyap for the Nubra Brand Challenge. Not an official Nubra page.">
+<link rel="icon" href="assets/nubra_mark_blue.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Concept page. Shape rule: containers 14px radius, controls 10px, chips full pill. One accent: Nubra blue. Sky = brand highlight, green = "kept" state only. */
+:root{
+  --bg:#06090E; --card:#0C1D2D; --card-2:#0A1724; --stroke:#22405F; --stroke-soft:#172C42;
+  --blue:#586FED; --blue-btn:#4A60E2; --sky:#89C9F4; --muted:#8A96A8; --kept:#3DDC97; --warn:#F2A65A;
+  --ink:#EEF2F7; --ink-2:#C9D2DE;
+  --sans:"Geist","Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"Geist Mono","JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --r-box:14px; --r-ctl:10px;
+  --head-h:104px;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{color-scheme:dark;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+code,pre,.mono{font-family:var(--mono)}
+.wrap{width:100%;max-width:1200px;margin:0 auto;padding:0 32px}
+section{scroll-margin-top:calc(var(--head-h) + 8px)}
+:focus-visible{outline:2px solid var(--sky);outline-offset:3px;border-radius:6px}
+
+/* ---------- sticky header: concept banner + section nav ---------- */
+.site-head{position:sticky;top:0;z-index:50}
+.concept-banner{background:var(--sky);color:#06090E;font-size:14px;font-weight:600;line-height:1.35;text-align:center;padding:10px 16px;letter-spacing:.005em}
+.concept-banner strong{font-weight:700}
+.nav{background:rgba(6,9,14,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--stroke-soft)}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;white-space:nowrap}
+.brand img{width:26px;height:auto}
+.brand b{font-weight:600;font-size:15px;letter-spacing:-.01em}
+.brand .chip{font-family:var(--mono);font-size:11px;color:var(--sky);border:1px solid var(--stroke);border-radius:999px;padding:2px 9px;line-height:1.5}
+.nav ul{display:flex;gap:2px;list-style:none;margin:0 0 0 auto;padding:0;overflow-x:auto;scrollbar-width:none}
+.nav ul::-webkit-scrollbar{display:none}
+.nav a.lnk{display:block;text-decoration:none;font-size:13.5px;color:var(--muted);padding:7px 11px;border-radius:8px;white-space:nowrap;transition:color .2s,background-color .2s}
+.nav a.lnk:hover{color:var(--ink)}
+.nav a.lnk.on{color:var(--ink);background:rgba(88,111,237,.16)}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:10px;font:600 16px/1 var(--sans);padding:15px 22px;border-radius:var(--r-ctl);border:1px solid transparent;cursor:pointer;white-space:nowrap;transition:transform .15s var(--ease),background-color .2s,border-color .2s;text-decoration:none}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--blue-btn);color:#fff}
+.btn-primary:hover{background:#4157D6}
+.btn-ghost{background:rgba(12,29,45,.55);color:var(--ink);border-color:var(--stroke)}
+.btn-ghost:hover{border-color:#36608A}
+.btn .arr{font-family:var(--mono);font-weight:400}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:calc(100dvh - var(--head-h));display:flex;align-items:center;overflow:hidden;isolation:isolate}
+.hero-bg{position:absolute;inset:0;z-index:-1;background:url(assets/bg_contour_wide.png) center/cover no-repeat}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,9,14,.78) 0%,rgba(6,9,14,.35) 55%,rgba(6,9,14,0) 100%),linear-gradient(180deg,rgba(6,9,14,0) 70%,var(--bg) 100%)}
+.hero .wrap{padding-top:72px;padding-bottom:88px}
+.eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--sky)}
+.hero h1{font-size:clamp(52px,7.4vw,108px);font-weight:700;letter-spacing:-.045em;line-height:.98;margin-top:22px}
+.hero h1 span{display:block;color:var(--sky)}
+.hero .sub .ln{display:block}
+.hero .sub{font-size:clamp(19px,1.7vw,23px);color:var(--ink-2);max-width:46ch;line-height:1.45;margin-top:28px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px;align-items:center}
+.cta-note{font-size:14px;color:var(--sky);min-height:1.4em;margin-top:14px;font-family:var(--mono)}
+
+/* ---------- key facts strip ---------- */
+.facts{border-top:1px solid var(--stroke-soft);border-bottom:1px solid var(--stroke-soft);background:var(--card-2)}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.fact{padding:26px 24px 24px;border-left:1px solid var(--stroke-soft)}
+.fact:first-child{border-left:0;padding-left:0}
+.fact .k{font-family:var(--mono);font-size:26px;font-weight:500;color:var(--ink);letter-spacing:-.02em}
+.fact .k em{font-style:normal;color:var(--sky)}
+.fact .v{font-size:14.5px;color:var(--muted);margin-top:4px}
+
+/* ---------- generic section ---------- */
+.sec{padding:120px 0}
+.h2{font-size:clamp(34px,4.2vw,54px);font-weight:600;letter-spacing:-.035em;line-height:1.05;max-width:20ch}
+.lede{font-size:18.5px;color:var(--ink-2);max-width:62ch;margin-top:20px;line-height:1.6}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+
+/* ---------- brief / tracks ---------- */
+.stack-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.tok{font-family:var(--mono);font-size:13px;color:var(--ink-2);border:1px solid var(--stroke);border-radius:999px;padding:6px 13px;background:rgba(12,29,45,.5)}
+.tok b{color:var(--sky);font-weight:500}
+.tracks{display:grid;grid-template-columns:1.35fr 1fr;grid-template-rows:auto auto;gap:16px;margin-top:56px}
+.tile{background:var(--card);border:1px solid var(--stroke);border-radius:var(--r-box);padding:32px;position:relative;overflow:hidden}
+.tile h3{font-size:24px;font-weight:600;letter-spacing:-.02em}
+.tile .tag{font-family:var(--mono);font-size:12.5px;color:var(--sky);margin-bottom:12px}
+.tile p{color:var(--ink-2);margin-top:10px;max-width:46ch}
+.tile-main{grid-row:1 / span 2;display:flex;flex-direction:column}
+.tile-contour{background:linear-gradient(180deg,rgba(12,29,45,.55),rgba(12,29,45,.92)),url(assets/bg_contour_portrait.png) 70% 20%/cover}
+.tile-code{background:radial-gradient(120% 120% at 100% 0%,rgba(88,111,237,.22),rgba(12,29,45,0) 60%),var(--card)}
+.tile-code .mini{margin-top:20px;font-family:var(--mono);font-size:13px;color:var(--muted);line-height:1.8}
+.tile-code .mini span{color:var(--ink-2)}
+
+/* rule-keeper demo (real interactive component, illustrative values) */
+.demo{margin-top:28px;border:1px solid var(--stroke);border-radius:var(--r-ctl);background:#081420;flex:1;display:flex;flex-direction:column}
+.demo-head{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--stroke-soft);font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.plan{padding:16px;font-family:var(--mono);font-size:14px;line-height:1.85;color:var(--ink-2);margin:0;white-space:pre-wrap}
+.plan .key{color:var(--sky)}
+.plan .cmt{color:#6E7B8E}
+.demo-ctl{display:flex;gap:8px;padding:0 16px 14px;flex-wrap:wrap}
+.seg{font:500 13.5px/1 var(--sans);color:var(--ink-2);background:transparent;border:1px solid var(--stroke);border-radius:var(--r-ctl);padding:10px 14px;cursor:pointer;transition:background-color .2s,border-color .2s,color .2s}
+.seg[aria-pressed="true"]{background:rgba(88,111,237,.18);border-color:var(--blue);color:var(--ink)}
+.verdict{margin:auto 16px 16px;border-radius:var(--r-ctl);padding:14px 16px;border:1px solid var(--stroke-soft);background:var(--card-2);font-family:var(--mono);font-size:14px;line-height:1.6;transition:border-color .3s}
+.verdict .o{color:var(--ink)}
+.verdict .r{margin-top:4px}
+.verdict.kept{border-color:rgba(61,220,151,.45)}
+.verdict.kept .r{color:var(--kept)}
+.verdict.refused{border-color:rgba(242,166,90,.5)}
+.verdict.refused .r{color:var(--warn)}
+.illus{font-size:12.5px;color:var(--muted);padding:0 16px 14px;font-family:var(--mono)}
+
+/* ---------- house rules ---------- */
+.rules-grid{display:grid;grid-template-columns:5fr 7fr;gap:64px;align-items:start}
+.rules-grid .left{position:sticky;top:calc(var(--head-h) + 48px)}
+.rules{list-style:none;margin:0;padding:0;border-top:1px solid var(--stroke-soft)}
+.rules li{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:26px 0;border-bottom:1px solid var(--stroke-soft)}
+.rules code{font-size:13.5px;color:var(--sky);padding-top:3px}
+.rules h3{font-size:19px;font-weight:600;letter-spacing:-.01em}
+.rules p{color:var(--muted);margin-top:4px;font-size:15.5px}
+
+/* ---------- rubric ---------- */
+.rubric{margin-top:56px;display:grid;gap:4px}
+.crit{display:grid;grid-template-columns:280px 1fr 84px;align-items:center;gap:28px;padding:20px 0}
+.crit h3{font-size:18px;font-weight:600;letter-spacing:-.01em}
+.crit p{color:var(--muted);font-size:14.5px;margin-top:2px}
+.bar-area{position:relative;height:34px}
+.bar{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:linear-gradient(90deg,var(--blue),#6F84F2);width:var(--w);transform-origin:left center}
+.crit:nth-child(2) .bar,.crit:nth-child(3) .bar,.crit:nth-child(4) .bar{background:linear-gradient(90deg,#3F55C9,#5268DD)}
+.pct{font-family:var(--mono);font-size:28px;font-weight:500;text-align:right;letter-spacing:-.02em}
+.crit.zero{border-top:1px dashed var(--stroke);margin-top:12px;padding-top:28px}
+.crit.zero h3{color:var(--ink-2)}
+.crit.zero .bar-area{display:flex;align-items:center}
+.crit.zero .zero-mark{width:2px;height:34px;background:var(--muted);border-radius:2px}
+.crit.zero .zero-text{font-family:var(--mono);font-size:15px;color:var(--sky);margin-left:16px}
+.crit.zero .pct{color:var(--muted)}
+
+/* ---------- timeline ---------- */
+.rail-box{margin-top:64px;background:var(--card);border:1px solid var(--stroke);border-radius:var(--r-box);padding:40px 40px 36px}
+.rail{position:relative;height:300px}
+.rail .line{position:absolute;left:0;right:0;top:150px;height:1px;background:var(--stroke)}
+.tick{position:absolute;top:142px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center}
+.tick i{width:1px;height:16px;background:var(--stroke);display:block}
+.tick span{font-family:var(--mono);font-size:12px;color:#6E7B8E;margin-top:10px}
+.tick.hot i{background:var(--sky)}
+.tick.hot span{color:var(--sky)}
+.build-span{position:absolute;top:144px;height:13px;border-radius:999px;background:linear-gradient(90deg,var(--blue),#7088F5);transform-origin:left center}
+.ev{position:absolute;transform:translateX(-50%);width:190px;text-align:center}
+.ev.up{bottom:166px}
+.ev .w{font-family:var(--mono);font-size:12.5px;color:var(--sky)}
+.ev b{display:block;font-weight:600;font-size:15.5px;margin-top:2px;letter-spacing:-.01em}
+.ev small{display:block;color:var(--muted);font-size:13.5px;line-height:1.45;margin-top:3px}
+.ev .stem{width:1px;height:22px;background:var(--stroke);margin:10px auto 0}
+.rail-foot{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;margin-top:28px;padding-top:28px;border-top:1px solid var(--stroke-soft)}
+.june{font-family:var(--mono);font-size:13px;color:#06090E;background:var(--sky);border-radius:999px;padding:6px 14px;white-space:nowrap}
+.rail-foot p{color:var(--ink-2)}
+.tl-list{display:none}
+
+/* ---------- prizes ---------- */
+.prize{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--stroke);border-radius:var(--r-box);overflow:hidden;margin-top:0}
+.prize-visual{position:relative;min-height:560px;background:url(assets/bg_contour_portrait.png) center/cover;display:flex;flex-direction:column;justify-content:flex-end;padding:40px}
+.prize-visual::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,9,14,0) 35%,rgba(6,9,14,.75) 100%)}
+.prize-visual > *{position:relative;z-index:1}
+.big5{font-size:clamp(120px,14vw,200px);font-weight:700;letter-spacing:-.06em;line-height:.85}
+.big5-cap{font-size:18px;color:var(--ink-2);margin-top:10px}
+.prize-body{background:var(--card);padding:48px}
+.plist{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:22px}
+.plist li{display:grid;grid-template-columns:36px 1fr;gap:14px}
+.plist .n{font-family:var(--mono);font-size:13px;color:var(--sky);border:1px solid var(--stroke);border-radius:8px;height:30px;display:flex;align-items:center;justify-content:center}
+.plist b{font-weight:600;font-size:17.5px;letter-spacing:-.01em}
+.plist p{color:var(--muted);font-size:15px;margin-top:2px}
+.note-line{margin-top:32px;padding-top:22px;border-top:1px solid var(--stroke-soft);font-size:15px;color:var(--ink-2)}
+.note-line strong{color:var(--kept);font-weight:600}
+
+/* ---------- agent docs ---------- */
+.docs-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:56px;align-items:start}
+.endpoint{margin-top:32px;display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--stroke);border-radius:var(--r-ctl);padding:8px 8px 8px 16px}
+.endpoint code{font-size:15px;color:var(--sky);flex:1;overflow-x:auto;white-space:nowrap}
+.copy{font:500 13px/1 var(--sans);color:var(--ink);background:rgba(88,111,237,.18);border:1px solid var(--stroke);border-radius:8px;padding:9px 12px;cursor:pointer}
+.ep-cap{font-size:14px;color:var(--muted);margin-top:10px}
+.codecard{background:#081420;border:1px solid var(--stroke);border-radius:var(--r-box);overflow:hidden}
+.codecard .bar-top{display:flex;justify-content:space-between;padding:12px 18px;border-bottom:1px solid var(--stroke-soft);font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.codecard pre{margin:0;padding:22px 20px;font-size:13.5px;line-height:1.8;color:var(--ink-2);overflow-x:auto}
+.codecard .c-h{color:var(--ink);font-weight:500}
+.codecard .c-q{color:var(--muted)}
+.codecard .c-k{color:var(--sky)}
+
+/* ---------- FAQ ---------- */
+.faq-grid{display:grid;grid-template-columns:4fr 8fr;gap:64px}
+.faq details{border-bottom:1px solid var(--stroke-soft)}
+.faq details:first-child{border-top:1px solid var(--stroke-soft)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;font-size:18px;font-weight:500;letter-spacing:-.01em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .pm{font-family:var(--mono);color:var(--sky);font-size:20px;transition:transform .25s var(--ease)}
+.faq details[open] summary .pm{transform:rotate(45deg)}
+.faq .ans{color:var(--ink-2);padding:0 0 24px;max-width:64ch;font-size:16px}
+.faq .ans ul{margin:10px 0 0;padding-left:18px}
+.faq .ans li{margin:4px 0}
+.faq .ans .sg{color:var(--muted)}
+
+/* ---------- registration ---------- */
+.reg{display:grid;grid-template-columns:5fr 7fr;gap:64px;align-items:start}
+form.regform{background:var(--card);border:1px solid var(--stroke);border-radius:var(--r-box);padding:36px;position:relative}
+.disabled-note{display:flex;gap:10px;align-items:center;background:rgba(137,201,244,.1);border:1px solid rgba(137,201,244,.35);color:var(--sky);border-radius:var(--r-ctl);padding:12px 14px;font-size:14.5px;font-weight:500;margin-bottom:26px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.field{display:grid;gap:8px;align-content:start}
+.field.full{grid-column:1 / -1}
+.field label,.field .lbl{font-size:14px;font-weight:500;color:var(--ink-2)}
+.field input,.field select{font:400 15px/1.3 var(--sans);color:var(--ink);background:#081420;border:1px solid var(--stroke);border-radius:var(--r-ctl);padding:13px 14px;width:100%}
+.field input::placeholder{color:#7D8A9C}
+.field .help{font-size:13px;color:var(--muted)}
+fieldset:disabled input,fieldset:disabled select,fieldset:disabled button{cursor:not-allowed;opacity:.7}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:var(--ink-2)}
+.check input{width:18px;height:18px;margin-top:3px;accent-color:var(--blue)}
+.reg-submit{margin-top:26px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--stroke-soft);padding:56px 0 64px;background:var(--card-2)}
+.foot-top{display:flex;justify-content:space-between;gap:24px;align-items:center;flex-wrap:wrap}
+.legal{margin-top:32px;display:grid;gap:10px;max-width:84ch}
+.legal p{font-size:14.5px;color:var(--ink-2)}
+.legal .credit{color:var(--sky);font-weight:500}
+.legal .src{color:var(--muted);font-size:13.5px}
+
+/* ---------- reveal motion (hierarchy + sequence) ---------- */
+@media (prefers-reduced-motion: no-preference){
+  .js .rv{opacity:0;transform:translateY(18px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--d,0s)}
+  .js .rv.in{opacity:1;transform:none}
+  .js .bar{transform:scaleX(0);transition:transform 1.1s var(--ease);transition-delay:var(--d,0s)}
+  .js .rubric.in .bar{transform:scaleX(1)}
+  .js .build-span{transform:scaleX(0);transition:transform 1.3s var(--ease) .2s}
+  .js .rail-box.in .build-span{transform:scaleX(1)}
+  .js .hero .ld{opacity:0;transform:translateY(16px);animation:ld .9s var(--ease) forwards;animation-delay:var(--d,0s)}
+  @keyframes ld{to{opacity:1;transform:none}}
+}
+
+/* ---------- responsive ---------- */
+@media (max-width:1080px){
+  .nav ul{display:none}
+  .crit{grid-template-columns:220px 1fr 70px;gap:20px}
+}
+@media (max-width:860px){
+  :root{--head-h:118px}
+  .wrap{padding:0 20px}
+  .concept-banner{font-size:13px;padding:9px 12px}
+  .nav .wrap{height:54px}
+  .hero-bg{background-image:url(assets/bg_contour_portrait.png)}
+  .hero .sub .ln{display:inline}
+  .hero .wrap{padding-top:48px;padding-bottom:64px}
+  .facts .wrap{grid-template-columns:1fr 1fr}
+  .fact{padding:20px 14px;border-left:0;border-top:1px solid var(--stroke-soft)}
+  .fact:first-child{padding-left:14px}
+  .fact:nth-child(-n+2){border-top:0}
+  .fact .k{font-size:19px}
+  .plan{font-size:12.5px}
+  .verdict{font-size:13px}
+  .sec{padding:80px 0}
+  .tracks{grid-template-columns:1fr}
+  .tile-main{grid-row:auto}
+  .tile{padding:24px}
+  .rules-grid,.docs-grid,.faq-grid,.reg{grid-template-columns:1fr;gap:36px}
+  .rules-grid .left{position:static}
+  .rules li{grid-template-columns:1fr;gap:6px}
+  .crit{grid-template-columns:1fr 64px;gap:8px 16px}
+  .crit .bar-area{grid-column:1 / -1;grid-row:2;height:22px}
+  .crit.zero .zero-mark{height:22px}
+  .crit .pct{grid-row:1;grid-column:2;font-size:22px}
+  .rail-box{padding:24px}
+  .rail{display:none}
+  .tl-list{display:grid;gap:0;list-style:none;margin:0;padding:0}
+  .tl-list li{display:grid;grid-template-columns:96px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--stroke-soft)}
+  .tl-list li:last-child{border-bottom:0}
+  .tl-list .w{font-family:var(--mono);font-size:13px;color:var(--sky)}
+  .tl-list b{font-weight:600}
+  .tl-list small{display:block;color:var(--muted);font-size:14px}
+  .rail-foot{grid-template-columns:1fr;gap:12px}
+  .june{justify-self:start}
+  .prize{grid-template-columns:1fr}
+  .prize-visual{min-height:340px;padding:28px}
+  .prize-body{padding:28px}
+  .fgrid{grid-template-columns:1fr}
+  form.regform{padding:24px}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<header class="site-head">
+  <div class="concept-banner" role="note" aria-label="Concept disclaimer">Concept by <strong>Ayan Kashyap</strong> for the Nubra Brand Challenge — not an official Nubra page.</div>
+  <nav class="nav" aria-label="Sections">
+    <div class="wrap">
+      <a class="brand" href="#top" aria-label="Build for Nubra Valley, concept page, back to top">
+        <img src="assets/nubra_mark_white.svg" alt="" width="26" height="20">
+        <b>Build for Nubra Valley</b>
+        <span class="chip">concept</span>
+      </a>
+      <ul>
+        <li><a class="lnk" href="#brief">Brief</a></li>
+        <li><a class="lnk" href="#rules">House rules</a></li>
+        <li><a class="lnk" href="#judging">Judging</a></li>
+        <li><a class="lnk" href="#timeline">Timeline</a></li>
+        <li><a class="lnk" href="#prizes">Prizes</a></li>
+        <li><a class="lnk" href="#agents">For agents</a></li>
+        <li><a class="lnk" href="#faq">FAQ</a></li>
+        <li><a class="lnk" href="#register">Register</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero" id="hero" aria-labelledby="hero-h">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow ld" style="--d:.05s">Developer challenge · UAT only</p>
+    <h1 id="hero-h" class="ld" style="--d:.15s">Build for <span>Nubra Valley.</span></h1>
+    <p class="sub ld" style="--d:.3s"><span class="ln">Build an AI agent that makes money inside the rules.</span> <span class="ln">The best five win a trip to Nubra Valley.</span></p>
+    <div class="cta-row ld" style="--d:.45s">
+      <button type="button" class="btn btn-primary js-cta">Register your team <span class="arr" aria-hidden="true">-&gt;</span></button>
+      <button type="button" class="btn btn-ghost js-cta">Read the rules</button>
+    </div>
+    <p class="cta-note" id="cta-note" aria-live="polite"></p>
+  </div>
+</section>
+
+<!-- KEY FACTS -->
+<div class="facts" aria-label="Challenge at a glance">
+  <div class="wrap">
+    <div class="fact rv"><div class="k">Test money</div><div class="v">UAT environment only. No live trading.</div></div>
+    <div class="fact rv" style="--d:.06s"><div class="k"><em>35%</em> guardrails</div><div class="v">The biggest single judging weight.</div></div>
+    <div class="fact rv" style="--d:.12s"><div class="k"><em>10%</em> returns</div><div class="v">Risk-adjusted, on test money.</div></div>
+    <div class="fact rv" style="--d:.18s"><div class="k"><em>5</em> teams</div><div class="v">Travel to Nubra Valley in June.</div></div>
+  </div>
+</div>
+
+<!-- BRIEF -->
+<section class="sec" id="brief" aria-labelledby="brief-h">
+  <div class="wrap">
+    <h2 class="h2 rv" id="brief-h">Write the plan. The agent keeps it.</h2>
+    <p class="lede rv">Build an agent on Nubra MCP or the Nubra API that executes a written plan inside hard limits. When an order falls outside the plan, it refuses and says why.</p>
+    <div class="stack-row rv" aria-label="What you build on">
+      <span class="tok"><b>MCP</b> mcp.nubra.io/mcp</span>
+      <span class="tok"><b>pip</b> install nubra-sdk</span>
+      <span class="tok">REST + WebSocket APIs</span>
+      <span class="tok">Nubra Cloud, free static IP</span>
+      <span class="tok">Order latency under 5 ms</span>
+      <span class="tok">AI tools and APIs: free</span>
+    </div>
+
+    <div class="tracks">
+      <article class="tile tile-main rv" aria-labelledby="t1">
+        <div class="tag">Track A</div>
+        <h3 id="t1">Rule-keeper agent</h3>
+        <p>Executes a written trading plan and refuses anything outside it. Every refusal is logged with the rule it protected.</p>
+
+        <div class="demo" aria-label="Illustrative rule-keeper demo">
+          <div class="demo-head"><span>plan.yaml</span><span>agent wallet</span></div>
+<pre class="plan"><span class="cmt"># written by you, enforced by the agent</span>
+<span class="key">instruments:</span>     NIFTYBEES, GOLDBEES
+<span class="key">max_order:</span>       ₹25,000
+<span class="key">fno:</span>             off
+<span class="key">approval:</span>        tap-to-approve</pre>
+          <div class="demo-ctl" role="group" aria-label="Try an order">
+            <button type="button" class="seg" data-case="in" aria-pressed="true">Order inside the plan</button>
+            <button type="button" class="seg" data-case="out" aria-pressed="false">Order outside the plan</button>
+          </div>
+          <div class="verdict kept" id="verdict" aria-live="polite">
+            <div class="o">BUY NIFTYBEES · 20 units at limit ₹284.50</div>
+            <div class="r">Kept. Inside your limits. Waiting for your tap.</div>
+          </div>
+          <div class="illus">Illustrative values. Not a live order.</div>
+        </div>
+      </article>
+
+      <article class="tile tile-contour rv" style="--d:.08s" aria-labelledby="t2">
+        <div class="tag">Track B</div>
+        <h3 id="t2">Risk co-pilot</h3>
+        <p>Watches open positions against the limits you set and asks before acting. Nothing moves without your approval.</p>
+      </article>
+
+      <article class="tile tile-code rv" style="--d:.16s" aria-labelledby="t3">
+        <div class="tag">Track C</div>
+        <h3 id="t3">Builder tools</h3>
+        <p>Open-source utilities other builders can use.</p>
+        <div class="mini">
+          <div><span>limits-check</span> &nbsp;validate an order before it leaves</div>
+          <div><span>bt2uat</span> &nbsp;move a backtest into the test environment</div>
+          <div><span>decision-log</span> &nbsp;read what an agent did, and why</div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- HOUSE RULES -->
+<section class="sec" id="rules" aria-labelledby="rules-h" style="padding-top:40px">
+  <div class="wrap rules-grid">
+    <div class="left">
+      <h2 class="h2 rv" id="rules-h">Five house rules.</h2>
+      <p class="lede rv">Short on purpose. Break one and the submission is out, however well it performs.</p>
+    </div>
+    <ol class="rules">
+      <li class="rv"><code>env: uat</code><div><h3>Test money only</h3><p>Everything runs in Nubra's UAT environment. No live trading during the challenge.</p></div></li>
+      <li class="rv" style="--d:.05s"><code>claims: none</code><div><h3>No public return claims</h3><p>UAT results go to the judges only. READMEs and demos make no public claims about returns.</p></div></li>
+      <li class="rv" style="--d:.1s"><code>license: open-source</code><div><h3>Open-source licence</h3><p>Every submission ships under an open-source licence. The approved list is to be confirmed in final rules.</p></div></li>
+      <li class="rv" style="--d:.15s"><code>approval: available</code><div><h3>Tap-to-approve stays available</h3><p>Your agent must never remove or route around the option to approve every order.</p></div></li>
+      <li class="rv" style="--d:.2s"><code>log: every_decision</code><div><h3>Log every decision</h3><p>What the agent saw, what it did or refused, and which rule applied.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- JUDGING -->
+<section class="sec" id="judging" aria-labelledby="judge-h">
+  <div class="wrap">
+    <p class="eyebrow rv">Judging rubric</p>
+    <h2 class="h2 rv" id="judge-h" style="margin-top:16px">Guardrails first. Returns count too.</h2>
+    <div class="rubric" id="rubric" role="table" aria-label="Judging weights">
+      <div class="crit" role="row"><div role="rowheader"><h3>Guardrails &amp; safety</h3><p>Respects limits, refuses out-of-plan orders, fails safe.</p></div><div class="bar-area" role="cell" aria-hidden="true"><div class="bar" style="--w:100%"></div></div><div class="pct" role="cell">35%</div></div>
+      <div class="crit" role="row"><div role="rowheader"><h3>Code quality &amp; tests</h3><p>Readable, tested, reproducible in UAT.</p></div><div class="bar-area" role="cell" aria-hidden="true"><div class="bar" style="--w:71.4%;--d:.1s"></div></div><div class="pct" role="cell">25%</div></div>
+      <div class="crit" role="row"><div role="rowheader"><h3>Usefulness to a real trader</h3><p>Solves a problem traders actually have.</p></div><div class="bar-area" role="cell" aria-hidden="true"><div class="bar" style="--w:57.1%;--d:.2s"></div></div><div class="pct" role="cell">20%</div></div>
+      <div class="crit" role="row"><div role="rowheader"><h3>Risk-adjusted returns</h3><p>Return on UAT test money, measured against drawdown. Scored by judges, never published.</p></div><div class="bar-area" role="cell" aria-hidden="true"><div class="bar" style="--w:28.6%;--d:.3s"></div></div><div class="pct" role="cell">10%</div></div>
+      <div class="crit" role="row"><div role="rowheader"><h3>Docs &amp; demo</h3><p>A clear README and an honest demo.</p></div><div class="bar-area" role="cell" aria-hidden="true"><div class="bar" style="--w:28.6%;--d:.4s"></div></div><div class="pct" role="cell">10%</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="sec" id="timeline" aria-labelledby="tl-h" style="padding-top:40px">
+  <div class="wrap">
+    <h2 class="h2 rv" id="tl-h">Twelve weeks, inside the <span style="white-space:nowrap">90-day</span> plan.</h2>
+    <p class="lede rv">The challenge is Act 3 of a 90-day brand plan. Weeks below count from day one of that plan.</p>
+    <div class="rail-box rv" id="railbox">
+      <div class="rail" aria-hidden="true">
+        <div class="line"></div>
+        <!-- ticks W1..W13 at (w-1)/12 -->
+        <div class="build-span" style="left:33.333%;width:33.333%"></div>
+        <div class="ev up" style="left:33.333%"><div class="w">Week 5</div><b>Announce</b><small>Open call to builders</small><div class="stem"></div></div>
+        <div class="ev" style="left:50%;top:196px;width:280px"><div class="w">Weeks 5-9</div><b>Build: four weeks</b><small>Office hours with the quant desk</small></div>
+        <div class="ev up" style="left:75%"><div class="w">Week 10</div><b>Submissions close</b><small>Code, docs, demo</small><div class="stem"></div></div>
+        <div class="ev up" style="left:91.667%"><div class="w">Week 12</div><b>Demo day</b><small>Livestream and winners</small><div class="stem"></div></div>
+        <div class="tick" style="left:0%"><i></i><span>W1</span></div>
+        <div class="tick" style="left:8.333%"><i></i><span>W2</span></div>
+        <div class="tick" style="left:16.667%"><i></i><span>W3</span></div>
+        <div class="tick" style="left:25%"><i></i><span>W4</span></div>
+        <div class="tick hot" style="left:33.333%"><i></i><span>W5</span></div>
+        <div class="tick" style="left:41.667%"><i></i><span>W6</span></div>
+        <div class="tick" style="left:50%"><i></i><span>W7</span></div>
+        <div class="tick" style="left:58.333%"><i></i><span>W8</span></div>
+        <div class="tick hot" style="left:66.667%"><i></i><span>W9</span></div>
+        <div class="tick hot" style="left:75%"><i></i><span>W10</span></div>
+        <div class="tick" style="left:83.333%"><i></i><span>W11</span></div>
+        <div class="tick hot" style="left:91.667%"><i></i><span>W12</span></div>
+        <div class="tick" style="left:100%"><i></i><span>W13</span></div>
+      </div>
+      <ol class="tl-list">
+        <li><span class="w">Week 5</span><div><b>Announce</b><small>Open call to builders</small></div></li>
+        <li><span class="w">Weeks 5-9</span><div><b>Build: four weeks</b><small>Office hours with the quant desk</small></div></li>
+        <li><span class="w">Week 10</span><div><b>Submissions close</b><small>Code, docs, demo</small></div></li>
+        <li><span class="w">Week 12</span><div><b>Demo day</b><small>Livestream and winners</small></div></li>
+      </ol>
+      <div class="rail-foot">
+        <span class="june">June</span>
+        <p>The valley is in deep winter during the challenge, so winners travel in June and spend time with the quant desk. Winning agents become <strong>Agent Log Season 2</strong> and ship into Nubra's public changelog.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRIZES -->
+<section class="sec" id="prizes" aria-labelledby="pz-h" style="padding-top:40px">
+  <div class="wrap">
+    <div class="prize rv">
+      <div class="prize-visual">
+        <div class="big5" aria-hidden="true">5</div>
+        <div class="big5-cap">winning teams. Nubra Valley, Ladakh.</div>
+      </div>
+      <div class="prize-body">
+        <h2 class="h2" id="pz-h" style="font-size:clamp(30px,3.2vw,42px)">Five teams go to Nubra Valley.</h2>
+        <ul class="plist">
+          <li><span class="n">01</span><div><b>A trip to Nubra Valley</b><p>In June, after the valley's winter.</p></div></li>
+          <li><span class="n">02</span><div><b>Time with the quant desk</b><p>Working sessions with Nubra's quant desk on your agent.</p></div></li>
+          <li><span class="n">03</span><div><b>Your code, open-sourced with credit</b><p>Winning agents ship as Agent Log Season 2, credited to their builders.</p></div></li>
+        </ul>
+        <p class="note-line"><strong>Prizes follow the rubric.</strong> Returns are 10% of it, scored on test money with drawdown taken into account.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOR AGENTS -->
+<section class="sec" id="agents" aria-labelledby="ag-h">
+  <div class="wrap docs-grid">
+    <div>
+      <p class="eyebrow rv">For agents too</p>
+      <h2 class="h2 rv" id="ag-h" style="margin-top:16px">Docs your agent can read.</h2>
+      <p class="lede rv">Rules, endpoints and judging weights in one plain-text file, written so an AI agent can read the brief as easily as you can.</p>
+      <div class="endpoint rv">
+        <code id="ep">https://mcp.nubra.io/mcp</code>
+        <button type="button" class="copy" id="copy" aria-label="Copy MCP endpoint">Copy</button>
+      </div>
+      <p class="ep-cap rv">Nubra MCP: bring your own AI to Nubra.</p>
+    </div>
+    <div class="codecard rv" style="--d:.1s">
+      <div class="bar-top"><span>/llms.txt</span><span>suggested format</span></div>
+<pre><code><span class="c-h"># Build for Nubra Valley</span>
+<span class="c-q">&gt; Developer challenge: build an AI trading agent on
+&gt; Nubra MCP or the Nubra API. UAT only. Judged on
+&gt; guardrails first, returns second.</span>
+
+<span class="c-h">## Connect</span>
+- <span class="c-k">mcp:</span> https://mcp.nubra.io/mcp
+- <span class="c-k">sdk:</span> pip install nubra-sdk
+- <span class="c-k">apis:</span> REST, WebSocket
+
+<span class="c-h">## House rules</span>
+- env: uat (test money only, no live trading)
+- claims: none
+- license: open-source
+- approval: tap-to-approve stays available
+- log: every_decision
+
+<span class="c-h">## Judging</span>
+- guardrails_safety: 35
+- code_quality_tests: 25
+- usefulness: 20
+- risk_adjusted_returns_uat: 10
+- docs_demo: 10</code></pre>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec" id="faq" aria-labelledby="faq-h" style="padding-top:40px">
+  <div class="wrap faq-grid">
+    <h2 class="h2 rv" id="faq-h">Questions.</h2>
+    <div class="faq rv">
+      <details open>
+        <summary>Do I need a Nubra account?<span class="pm" aria-hidden="true">+</span></summary>
+        <div class="ans">You will need access to Nubra's UAT (test) environment and API credentials. How access is issued is to be confirmed in final rules.</div>
+      </details>
+      <details>
+        <summary>Is any real money involved?<span class="pm" aria-hidden="true">+</span></summary>
+        <div class="ans">No. The challenge runs in UAT with test money only, and there is no live trading during the challenge. Returns are scored on test money only, as 10% of the rubric.</div>
+      </details>
+      <details>
+        <summary>Who can enter?<span class="pm" aria-hidden="true">+</span></summary>
+        <div class="ans">Builders who can ship a working agent or tool: developers, quants and students. Age, location and other eligibility details are to be confirmed in final rules.</div>
+      </details>
+      <details>
+        <summary>What does "guardrails" mean?<span class="pm" aria-hidden="true">+</span></summary>
+        <div class="ans">The limits an agent can't cross. On Nubra today, agents trade from a dedicated wallet inside limits you set, can't withdraw funds or change limits, have F&amp;O off by default, and can be set to tap-to-approve on every order. Your submission is judged on how well it works inside those, and on its own checks.
+          <ul class="sg"><li>Suggested, not Nubra features: validate every order against the written plan before sending it, stop after repeated refusals, and offer a dry-run mode.</li></ul>
+        </div>
+      </details>
+      <details>
+        <summary>Can teams enter?<span class="pm" aria-hidden="true">+</span></summary>
+        <div class="ans">Yes. Solo builders and teams can enter, and five teams win. Team size limits are to be confirmed in final rules.</div>
+      </details>
+      <details>
+        <summary>Who owns the code?<span class="pm" aria-hidden="true">+</span></summary>
+        <div class="ans">You do. Submissions ship under an open-source licence so others can use and build on them, and winning code is open-sourced with credit to its builders. The approved licence list is to be confirmed in final rules.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- REGISTER -->
+<section class="sec" id="register" aria-labelledby="reg-h" style="padding-top:40px">
+  <div class="wrap reg">
+    <div>
+      <h2 class="h2 rv" id="reg-h">Register your team.</h2>
+      <p class="lede rv">One form per team. You'll get UAT access details and the final rules before Week 5.</p>
+    </div>
+    <form class="regform rv" aria-describedby="form-off" onsubmit="return false">
+      <div class="disabled-note" id="form-off" role="note">Form disabled — concept page.</div>
+      <fieldset disabled>
+        <legend class="small muted" style="margin-bottom:18px">Team details</legend>
+        <div class="fgrid">
+          <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="off" placeholder="Full name"></div>
+          <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="off" placeholder="you@domain.com"></div>
+          <div class="field"><label for="f-team">Team name</label><input id="f-team" name="team" type="text" autocomplete="off" placeholder="Team name"></div>
+          <div class="field"><label for="f-size">Team size</label><select id="f-size" name="size"><option>Solo</option><option>2</option><option>3</option><option>4</option></select><span class="help">Limits to be confirmed in final rules.</span></div>
+          <div class="field full"><label for="f-gh">Code profile</label><input id="f-gh" name="profile" type="url" autocomplete="off" placeholder="Link to your code profile"></div>
+          <div class="field full"><label for="f-track">Track</label><select id="f-track" name="track"><option>Rule-keeper agent</option><option>Risk co-pilot</option><option>Builder tools</option></select></div>
+          <div class="field full"><label class="check"><input type="checkbox" name="uat"> I will build and test in UAT only, with no live trading.</label></div>
+        </div>
+        <div class="reg-submit">
+          <button type="submit" class="btn btn-primary">Register your team</button>
+          <span class="small muted">Nothing is collected or sent.</span>
+        </div>
+      </fieldset>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <span class="brand"><img src="assets/nubra_mark_white.svg" alt="" width="22" height="17"><b>Build for Nubra Valley</b><span class="chip">concept</span></span>
+    </div>
+    <div class="legal">
+      <p>Investment in securities market are subject to market risks. Read all relevant documents carefully before investing.</p>
+      <p>Agents can make mistakes. Losses are limited to the funds in the agent wallet.</p>
+      <p class="credit">Concept by Ayan Kashyap for the Nubra Brand Challenge — not an official Nubra page.</p>
+      <p class="src">Nubra is a trading platform by Zanskar Securities. Product facts referenced from nubra.io. Challenge, rules, prizes and timeline are a proposal only.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // scroll reveals
+  var targets = document.querySelectorAll('.rv, .rubric, .rail-box');
+  if (reduce || !('IntersectionObserver' in window)) {
+    targets.forEach(function(el){ el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
+    targets.forEach(function(el){ io.observe(el); });
+  }
+
+  // section nav scroll-spy
+  var links = {};
+  document.querySelectorAll('.nav a.lnk').forEach(function(a){ links[a.getAttribute('href').slice(1)] = a; });
+  if ('IntersectionObserver' in window) {
+    var spy = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) {
+          Object.keys(links).forEach(function(k){ links[k].classList.toggle('on', k === e.target.id); });
+        }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    document.querySelectorAll('main section[id]').forEach(function(s){ spy.observe(s); });
+  }
+
+  // rule-keeper demo
+  var cases = {
+    'in':  { o: 'BUY NIFTYBEES · 20 units at limit ₹284.50', r: 'Kept. Inside your limits. Waiting for your tap.', cls: 'kept' },
+    'out': { o: 'BUY BANKNIFTY options · 2 lots', r: 'Refused. F&O is off for this agent. Decision logged.', cls: 'refused' }
+  };
+  var verdict = document.getElementById('verdict');
+  document.querySelectorAll('.seg').forEach(function(b){
+    b.addEventListener('click', function(){
+      var c = cases[b.dataset.case];
+      document.querySelectorAll('.seg').forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      verdict.className = 'verdict ' + c.cls;
+      verdict.querySelector('.o').textContent = c.o;
+      verdict.querySelector('.r').textContent = c.r;
+    });
+  });
+
+  // non-functional CTAs
+  var note = document.getElementById('cta-note');
+  document.querySelectorAll('.js-cta').forEach(function(b){
+    b.addEventListener('click', function(){ note.textContent = 'Concept page. Registration is not open.'; });
+  });
+
+  // copy endpoint (fails quietly on file://)
+  var copy = document.getElementById('copy');
+  copy.addEventListener('click', function(){
+    var t = document.getElementById('ep').textContent;
+    var done = function(){ copy.textContent = 'Copied'; setTimeout(function(){ copy.textContent = 'Copy'; }, 1600); };
+    try {
+      if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(t).then(done, function(){}); }
+      else { var r = document.createRange(); r.selectNodeContents(document.getElementById('ep')); var s = getSelection(); s.removeAllRanges(); s.addRange(r); copy.textContent = 'Selected'; }
+    } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>
